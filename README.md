@@ -9,7 +9,7 @@ Visually compare the real-world size of monitors, laptops, and phones — enter 
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white)
 
-![ScreenDiff Preview](https://althalost.github.io/portfolio/projects/ScreenDiff.gif)
+![ScreenDiff Preview](https://althalost.github.io/portfolio/projects/ScreenDiffCompare.png)
 
 ## Why
 
@@ -78,4 +78,4 @@ npm test
 
 ## Connect
 
-Built by Pablo — [LinkedIn](https://linkedin.com/in/TODO-tu-usuario) · [GitHub](https://github.com/Althalost)
+Built by Pablo — [LinkedIn](https://linkedin.com/in/pablo-elias-lópez-marcano-114345208) · [GitHub](https://github.com/Althalost)
