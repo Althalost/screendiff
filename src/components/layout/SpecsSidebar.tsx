@@ -107,7 +107,7 @@ export default function SpecsSidebar({
   };
 
   return (
-    <aside className="bg-[#111115] border border-neutral-800 rounded-xl p-4 flex flex-col gap-3.5 shadow-2xl h-fit w-full">
+    <aside className="bg-[#111115] border-2 border-neutral-700 rounded-xl p-4 flex flex-col gap-3.5 shadow-2xl h-fit w-full">
       <div className="border-b border-neutral-900 pb-1.5">
         <h2 className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-400">
           Screen Configurator
