@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ComparisonState, DeviceValues } from "@/app/page";
+import { ComparisonState, DeviceValues } from "@/lib/types";
 
 interface SpecsSidebarProps {
   devices: ComparisonState;
