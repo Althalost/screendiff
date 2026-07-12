@@ -1,7 +1,5 @@
 # ScreenDiff Compare
 
-![ScreenDiff Preview](https://althalost.github.io/portfolio/projects/ScreenDiff.gif)
-
 Visually compare the real-world size of monitors, laptops, and phones — enter a diagonal and an aspect ratio, and see the screens drawn to scale, side by side or overlapped.
 
 **Live demo:** [screendiff-amber.vercel.app](https://screendiff-amber.vercel.app)
@@ -10,6 +8,8 @@ Visually compare the real-world size of monitors, laptops, and phones — enter 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white)
+
+![ScreenDiff Preview](https://althalost.github.io/portfolio/projects/ScreenDiff.gif)
 
 ## Why
 
@@ -74,4 +74,8 @@ npm test
 
 - [ ] Unit toggle (inches ↔ cm)
 - [ ] Share/export a comparison as an image or URL
-- [ ] Ad monetization once the site has real traffic (see `AdUnit.tsx`, already built with a feature-flag pattern so any ad network can be plugged in later)
+- [ ] Ad monetization once the site has real traffic
+
+## Connect
+
+Built by Pablo — [LinkedIn](https://linkedin.com/in/TODO-tu-usuario) · [GitHub](https://github.com/Althalost)
