@@ -4,7 +4,7 @@ import { ComparisonState } from "@/lib/types";
 import { LEGEND_PREFIX, DEVICE_BOX_STYLES } from "@/lib/deviceStyles";
 
 interface ComparisonStatsProps {
-  devices: ComparisonState; // ya con width/height calculados (mm), como en SpecsSidebar
+  devices: ComparisonState;
   deviceOrder: Array<keyof ComparisonState>;
 }
 
@@ -63,7 +63,7 @@ export default function ComparisonStats({
           return (
             <div
               key={s.key}
-              className={`bg-[#111115] border border-neutral-800 border-l-2 rounded-xl rounded-l-none p-4 flex flex-col gap-2.5 shadow-lg ${DEVICE_BOX_STYLES[s.key].border}`}
+              className={`bg-[#111115] border border-neutral-800 border-l-2 rounded-xl rounded-l-none p-4 flex flex-col gap-2.5 shadow-lg ${DEVICE_BOX_STYLES[s.key].accentBorderLeft}`}
             >
               <div className="flex items-center justify-between border-b border-neutral-900 pb-2">
                 <span

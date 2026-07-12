@@ -16,6 +16,7 @@ export const DEVICE_BOX_STYLES: Record<
   keyof ComparisonState,
   {
     border: string;
+    accentBorderLeft: string;
     bgStacked: string;
     bgSideBySide: string;
     shadowStacked: string;
@@ -24,6 +25,7 @@ export const DEVICE_BOX_STYLES: Record<
 > = {
   device1: {
     border: "border-teal-400",
+    accentBorderLeft: "border-l-teal-400",
     bgStacked: "bg-teal-950/10",
     bgSideBySide: "bg-teal-950/20",
     shadowStacked: "shadow-[0_0_25px_rgba(45,212,191,0.08)]",
@@ -31,6 +33,7 @@ export const DEVICE_BOX_STYLES: Record<
   },
   device2: {
     border: "border-purple-400",
+    accentBorderLeft: "border-l-purple-400",
     bgStacked: "bg-purple-950/10",
     bgSideBySide: "bg-purple-950/20",
     shadowStacked: "shadow-[0_0_25px_rgba(192,132,252,0.08)]",
@@ -38,6 +41,7 @@ export const DEVICE_BOX_STYLES: Record<
   },
   device3: {
     border: "border-amber-400",
+    accentBorderLeft: "border-l-amber-400",
     bgStacked: "bg-amber-950/10",
     bgSideBySide: "bg-amber-950/20",
     shadowStacked: "shadow-[0_0_25px_rgba(251,191,36,0.08)]",
