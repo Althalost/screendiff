@@ -7,6 +7,12 @@ export default function Footer() {
 
       <div className="flex gap-6 font-medium">
         <a
+          href="/about"
+          className="hover:text-neutral-400 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-neutral-500 hover:after:w-full after:transition-all"
+        >
+          About
+        </a>
+        <a
           href="/privacy-policy"
           className="hover:text-neutral-400 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-neutral-500 hover:after:w-full after:transition-all"
         >
