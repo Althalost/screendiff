@@ -3,13 +3,13 @@ import LegalLayout from "@/components/legal/LegalLayout";
 import LegalSection from "@/components/legal/LegalSection";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | ScreenDiff Compare",
+  title: "Privacy Policy",
   description:
     "How ScreenDiff Compare collects, uses, and protects your data, including information about cookies and advertising.",
 };
 
 const SITE_NAME = "ScreenDiff Compare";
-const CONTACT_EMAIL = "contact@althalosttools.example"; // TODO: reemplazar por el email real
+const CONTACT_EMAIL = "contact@althalosttools.example"; // TODO
 
 export default function PrivacyPolicyPage() {
   return (

@@ -3,7 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "About | ScreenDiff Compare",
+  title: "About",
   description:
     "Why we built ScreenDiff Compare, a free tool to visually compare the real-world size of screens before you buy.",
 };

@@ -3,13 +3,13 @@ import LegalLayout from "@/components/legal/LegalLayout";
 import LegalSection from "@/components/legal/LegalSection";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ScreenDiff Compare",
+  title: "Terms of Service",
   description:
     "The terms and conditions governing your use of ScreenDiff Compare.",
 };
 
 const SITE_NAME = "ScreenDiff Compare";
-const CONTACT_EMAIL = "contact@althalosttools.example"; // TODO: reemplazar por el email real
+const CONTACT_EMAIL = "contact@althalosttools.example"; // TODO
 
 export default function TermsPage() {
   return (
