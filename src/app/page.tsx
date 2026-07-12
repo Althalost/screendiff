@@ -190,8 +190,8 @@ export default function Home() {
     <div className="min-h-screen bg-[#0c0c0e] text-zinc-100 font-sans flex flex-col justify-between">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 flex flex-col gap-5">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_auto] gap-8">
+        <div className="order-1 lg:order-1 lg:col-span-2 lg:row-start-1 flex flex-col gap-5">
           <CanvasControls
             isStacked={isStacked}
             setIsStacked={setIsStacked}
@@ -278,7 +278,18 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </div>
 
+        <div className="order-2 lg:order-2 lg:col-start-3 lg:row-start-1 lg:row-span-2">
+          <SpecsSidebar
+            devices={devicesWithCalculatedSpecs}
+            setDevices={setDevices}
+            deviceOrder={deviceOrder}
+            setDeviceOrder={setDeviceOrder}
+          />
+        </div>
+
+        <div className="order-3 lg:order-3 lg:col-span-2 lg:col-start-1 lg:row-start-2 flex flex-col gap-5">
           <div className="mt-2 select-none">
             <h3 className="font-semibold text-neutral-400 mb-3 tracking-wide uppercase text-xs font-mono">
               Popular Comparisons
@@ -296,20 +307,13 @@ export default function Home() {
             </div>
           </div>
 
-          <AdUnit type="leaderboard" />
-
           <ComparisonStats
             devices={devicesWithCalculatedSpecs}
             deviceOrder={deviceOrder}
           />
-        </div>
 
-        <SpecsSidebar
-          devices={devicesWithCalculatedSpecs}
-          setDevices={setDevices}
-          deviceOrder={deviceOrder}
-          setDeviceOrder={setDeviceOrder}
-        />
+          <AdUnit type="leaderboard" />
+        </div>
       </main>
 
       <Footer />
