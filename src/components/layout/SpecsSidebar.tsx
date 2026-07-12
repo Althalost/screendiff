@@ -23,15 +23,54 @@ const ASPECT_RATIO_PATTERN = /^\d+(\.\d+)?\s*:\s*\d+(\.\d+)?$/;
 const isValidAspectRatio = (value: string): boolean =>
   ASPECT_RATIO_PATTERN.test(value.trim());
 
-const ASPECT_RATIO_PRESETS = [
-  "16:9",
-  "21:9",
-  "16:10",
-  "19.5:9",
-  "18.5:9",
-  "4:3",
-  "1:1",
+interface RatioOption {
+  ratio: string;
+  ref: string;
+}
+interface RatioGroup {
+  label: string;
+  options: RatioOption[];
+}
+
+const ASPECT_RATIO_GROUPS: RatioGroup[] = [
+  {
+    label: "Monitors",
+    options: [
+      { ratio: "16:9", ref: "Standard" },
+      { ratio: "21:9", ref: "Ultrawide" },
+    ],
+  },
+  {
+    label: "Laptops",
+    options: [
+      { ratio: "16:10", ref: "MacBook / Pro" },
+      { ratio: "3:2", ref: "Surface" },
+    ],
+  },
+  {
+    label: "Phones",
+    options: [
+      { ratio: "19.5:9", ref: "iPhone 13–16" },
+      { ratio: "20:9", ref: "Galaxy S24" },
+    ],
+  },
 ];
+
+const ASPECT_RATIO_PRESETS = ASPECT_RATIO_GROUPS.flatMap((g) =>
+  g.options.map((o) => o.ratio),
+);
+
+const ALL_DEVICE_KEYS: Array<keyof ComparisonState> = [
+  "device1",
+  "device2",
+  "device3",
+];
+
+const DEVICE_LABELS: Record<keyof ComparisonState, string> = {
+  device1: "Device 1",
+  device2: "Device 2",
+  device3: "Device 3",
+};
 
 export default function SpecsSidebar({
   devices,
@@ -56,6 +95,10 @@ export default function SpecsSidebar({
   const [customAspectRatio, setCustomAspectRatio] = useState<
     Partial<Record<keyof ComparisonState, boolean>>
   >({});
+
+  const [openDropdown, setOpenDropdown] = useState<
+    keyof ComparisonState | null
+  >(null);
 
   const isCustomAspectRatio = (
     deviceKey: keyof ComparisonState,
@@ -106,6 +149,10 @@ export default function SpecsSidebar({
     });
   };
 
+  const missingDeviceKey = ALL_DEVICE_KEYS.find(
+    (key) => !deviceOrder.includes(key),
+  );
+
   return (
     <aside className="bg-[#111115] border-2 border-neutral-700 rounded-xl p-4 flex flex-col gap-3.5 shadow-2xl h-fit w-full">
       <div className="border-b border-neutral-900 pb-1.5">
@@ -117,16 +164,12 @@ export default function SpecsSidebar({
       <div className="flex flex-col gap-3">
         {deviceOrder.map((deviceKey) => {
           const device = devices[deviceKey];
-          const label =
-            deviceKey === "device1"
-              ? "Device 1"
-              : deviceKey === "device2"
-                ? "Device 2"
-                : "Device 3";
+          const label = DEVICE_LABELS[deviceKey];
           const colorClass = getDeviceColorClass(deviceKey);
 
           const diagonalValid = isValidDiagonal(device.diagonal);
           const aspectRatioValid = isValidAspectRatio(device.aspectRatio);
+          const isCustom = isCustomAspectRatio(deviceKey, device.aspectRatio);
 
           const errorInputClass =
             "border-red-600/70 focus:border-red-500 bg-red-950/10";
@@ -146,15 +189,15 @@ export default function SpecsSidebar({
                 </span>
 
                 <div className="flex items-center gap-1.5">
-                  {deviceKey === "device3" && (
+                  {deviceOrder.length === 3 && (
                     <button
                       type="button"
                       onClick={() =>
                         setDeviceOrder((prev) =>
-                          prev.filter((k) => k !== "device3"),
+                          prev.filter((k) => k !== deviceKey),
                         )
                       }
-                      className="text-red-400 hover:text-red-300 text-[10px] font-mono font-bold bg-red-950/30 hover:bg-red-950/60 border border-red-900/40 px-2 py-0.5 rounded transition-all cursor-pointer dynamic-delete"
+                      className="text-red-400 hover:text-red-300 text-[10px] font-mono font-bold bg-red-950/30 hover:bg-red-950/60 border border-red-900/40 px-2 py-0.5 rounded transition-all cursor-pointer"
                     >
                       ✕ Remove
                     </button>
@@ -212,26 +255,91 @@ export default function SpecsSidebar({
                     Aspect Ratio:
                   </label>
 
-                  <select
-                    value={
-                      isCustomAspectRatio(deviceKey, device.aspectRatio)
-                        ? "__custom__"
-                        : device.aspectRatio.trim()
-                    }
-                    onChange={(e) =>
-                      handleAspectRatioSelect(deviceKey, e.target.value)
-                    }
-                    className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-xs text-zinc-200 focus:outline-none focus:border-neutral-700 font-mono w-full"
-                  >
-                    {ASPECT_RATIO_PRESETS.map((preset) => (
-                      <option key={preset} value={preset}>
-                        {preset}
-                      </option>
-                    ))}
-                    <option value="__custom__">Custom…</option>
-                  </select>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenDropdown(
+                          openDropdown === deviceKey ? null : deviceKey,
+                        )
+                      }
+                      className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-xs text-zinc-200 focus:outline-none focus:border-neutral-700 font-mono w-full flex items-center justify-between gap-1"
+                    >
+                      <span>
+                        {isCustom ? "Custom…" : device.aspectRatio.trim()}
+                      </span>
+                      <span className="text-neutral-600 text-[9px]">▼</span>
+                    </button>
 
-                  {isCustomAspectRatio(deviceKey, device.aspectRatio) && (
+                    {openDropdown === deviceKey && (
+                      <>
+                        <div
+                          className="fixed inset-0 z-40"
+                          onClick={() => setOpenDropdown(null)}
+                        />
+                        <div className="absolute z-50 top-full left-0 mt-1 w-full bg-[#16161a] border border-neutral-800 rounded-lg shadow-xl py-1 max-h-64 overflow-y-auto">
+                          {ASPECT_RATIO_GROUPS.map((group) => (
+                            <div key={group.label}>
+                              <div className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-neutral-600 font-mono">
+                                {group.label}
+                              </div>
+                              {group.options.map((opt) => {
+                                const isSelected =
+                                  !isCustom &&
+                                  device.aspectRatio.trim() === opt.ratio;
+                                return (
+                                  <button
+                                    key={opt.ratio}
+                                    type="button"
+                                    onClick={() => {
+                                      handleAspectRatioSelect(
+                                        deviceKey,
+                                        opt.ratio,
+                                      );
+                                      setOpenDropdown(null);
+                                    }}
+                                    className={`w-full text-left px-2.5 py-1.5 text-xs font-mono flex items-center justify-between gap-2 transition-colors ${
+                                      isSelected
+                                        ? "text-purple-400 bg-neutral-900/60"
+                                        : "text-zinc-300 hover:bg-neutral-800/60"
+                                    }`}
+                                  >
+                                    <span className="font-bold">
+                                      {opt.ratio}
+                                    </span>
+                                    <span className="text-neutral-500 text-[10px]">
+                                      {opt.ref}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ))}
+                          <div className="border-t border-neutral-900 mt-1 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                handleAspectRatioSelect(
+                                  deviceKey,
+                                  "__custom__",
+                                );
+                                setOpenDropdown(null);
+                              }}
+                              className={`w-full text-left px-2.5 py-1.5 text-xs font-mono transition-colors ${
+                                isCustom
+                                  ? "text-purple-400 bg-neutral-900/60"
+                                  : "text-zinc-300 hover:bg-neutral-800/60"
+                              }`}
+                            >
+                              Custom…
+                            </button>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {isCustom && (
                     <input
                       type="text"
                       value={device.aspectRatio}
@@ -287,32 +395,34 @@ export default function SpecsSidebar({
                   <label className="text-[9px] font-bold text-neutral-400 uppercase font-mono tracking-wider shrink-0">
                     Corners:
                   </label>
-                  <div className="flex gap-1.5 w-2/3 justify-end">
+                  <div className="flex items-center bg-neutral-950 border border-neutral-800 rounded p-0.5 gap-0.5 w-2/3">
                     <button
                       type="button"
                       onClick={() =>
                         handleInputChange(deviceKey, "cornerStyle", "rounded")
                       }
-                      className={`px-2.5 py-0.5 rounded text-[10px] font-mono border transition-all cursor-pointer flex-1 text-center ${
+                      aria-pressed={device.cornerStyle === "rounded"}
+                      className={`flex-1 px-2 py-1 rounded text-[10px] font-mono font-bold transition-all cursor-pointer text-center ${
                         device.cornerStyle === "rounded"
-                          ? "bg-neutral-900 border-neutral-700 text-teal-400 font-bold shadow-sm"
-                          : "bg-neutral-950 border-neutral-800 text-neutral-500 hover:text-neutral-400"
+                          ? "bg-neutral-800 text-zinc-100 shadow-sm"
+                          : "text-neutral-500 hover:text-neutral-300"
                       }`}
                     >
-                      ◯ Rnd
+                      ◯ Round
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         handleInputChange(deviceKey, "cornerStyle", "square")
                       }
-                      className={`px-2.5 py-0.5 rounded text-[10px] font-mono border transition-all cursor-pointer flex-1 text-center ${
+                      aria-pressed={device.cornerStyle === "square"}
+                      className={`flex-1 px-2 py-1 rounded text-[10px] font-mono font-bold transition-all cursor-pointer text-center ${
                         device.cornerStyle === "square"
-                          ? "bg-neutral-900 border-neutral-700 text-zinc-300 font-bold shadow-sm"
-                          : "bg-neutral-950 border-neutral-800 text-neutral-500 hover:text-neutral-400"
+                          ? "bg-neutral-800 text-zinc-100 shadow-sm"
+                          : "text-neutral-500 hover:text-neutral-300"
                       }`}
                     >
-                      ☐ Sq
+                      ☐ Square
                     </button>
                   </div>
                 </div>
@@ -322,18 +432,20 @@ export default function SpecsSidebar({
         })}
       </div>
 
-      {!deviceOrder.includes("device3") && (
+      {missingDeviceKey && (
         <div className="mt-0.5">
           <button
             type="button"
             onClick={() =>
               setDeviceOrder((prev) =>
-                prev.includes("device3") ? prev : [...prev, "device3"],
+                prev.includes(missingDeviceKey)
+                  ? prev
+                  : [...prev, missingDeviceKey],
               )
             }
             className="w-full bg-transparent hover:bg-neutral-900/40 border border-dashed border-neutral-800 text-neutral-500 hover:text-zinc-300 text-[10px] py-1.5 rounded font-mono font-bold transition-all uppercase tracking-wider cursor-pointer text-center"
           >
-            + Add 3rd Device (Custom)
+            + Add {DEVICE_LABELS[missingDeviceKey]}
           </button>
         </div>
       )}
